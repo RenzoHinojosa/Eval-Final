@@ -17,7 +17,7 @@ Primera versión del proyecto de la práctica final de Desarrollo de Aplicacione
 4. En otra terminal: `cd frontend`, `npm install` y `npm run dev`. Abre http://localhost:5173.
 5. Crea tu cuenta desde la pantalla inicial. Al registrarte, el frontend guarda el JWT en LocalStorage y lo envía al API en las siguientes peticiones.
 
-Si usas un servidor MySQL propio, configura `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` como variables de entorno antes de iniciar el backend. Para cambiar el secreto JWT local, define `JWT_SECRET` con al menos 32 caracteres.
+La conexión MySQL del backend está definida en `backend/src/main/resources/application-mysql.yml`; el perfil `mysql` se activa por defecto. Puedes sustituir `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` con variables de entorno. El detalle está en `backend/README.md`. Para cambiar el secreto JWT local, define `JWT_SECRET` con al menos 32 caracteres.
 
 ## Perfil de estudiante precargado
 
