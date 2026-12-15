@@ -1,6 +1,6 @@
 # Eval Final — Gestión de estudiantes UNCP
 
-Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios.
+Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios. La tabla permite buscar, editar, eliminar y exportar resultados a CSV.
 
 ## Requisitos
 
@@ -39,7 +39,7 @@ Las contraseñas se guardan con BCrypt. Código, DNI y correo del estudiante son
 ## Estructura
 
 - `backend/` — API Spring Boot y entidades JPA.
-- `frontend/` — aplicación React/Vite.
+- `frontend/` — aplicación React/Vite, con exportación CSV de los resultados filtrados.
 - `docker-compose.yml` — MySQL local con volumen persistente.
 
 ## Siguiente versión
