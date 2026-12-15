@@ -32,3 +32,7 @@ Puedes reemplazar los valores de desarrollo antes de ejecutar Maven:
 En PowerShell, establece por ejemplo `$env:DB_URL`, `$env:DB_USERNAME` y `$env:DB_PASSWORD` antes de `mvn spring-boot:run`. Para activar otro perfil, define `SPRING_PROFILES_ACTIVE`; recuerda que ese perfil debe declarar su propia fuente de datos.
 
 Hibernate mantiene las tablas de las entidades con `ddl-auto: update` al iniciar el backend. Esta configuración está pensada para desarrollo local.
+
+## Consultar estudiante por ID
+
+El endpoint protegido `GET /students/{id}` devuelve el estudiante solicitado. Si el identificador no existe, responde con HTTP 404. Envía el JWT en `Authorization: Bearer <token>`.

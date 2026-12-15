@@ -3,6 +3,7 @@ import jakarta.validation.Valid; import org.springframework.data.domain.Sort; im
 @RestController @RequestMapping("/students") public class StudentController {
 private final StudentRepository repository; public StudentController(StudentRepository repository){this.repository=repository;}
 @GetMapping public List<Student> list(){return repository.findAll(Sort.by(Sort.Direction.DESC,"id"));}
+@GetMapping("/{id}") public Student getById(@PathVariable Long id){return repository.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudiante no encontrado"));}
 @PostMapping @ResponseStatus(HttpStatus.CREATED) public Student create(@Valid @RequestBody Student input){unique(input,null);return repository.save(input);}
 @PutMapping("/{id}") public Student update(@PathVariable Long id,@Valid @RequestBody Student input){Student s=repository.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudiante no encontrado"));unique(input,id);s.setCode(input.getCode());s.setDni(input.getDni());s.setNames(input.getNames());s.setSurnames(input.getSurnames());s.setEmail(input.getEmail());s.setCareer(input.getCareer());return repository.save(s);}
 @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){if(!repository.existsById(id))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudiante no encontrado");repository.deleteById(id);}

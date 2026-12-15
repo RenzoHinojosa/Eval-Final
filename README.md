@@ -30,6 +30,7 @@ El formulario Nuevo estudiante inicia con los datos solicitados para Renzo Sebas
 | POST | /register | Público |
 | POST | /login | Público |
 | GET | /students | JWT |
+| GET | /students/{id} | JWT |
 | POST | /students | JWT |
 | PUT | /students/{id} | JWT |
 | DELETE | /students/{id} | JWT |
