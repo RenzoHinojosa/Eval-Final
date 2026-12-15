@@ -1,6 +1,6 @@
 # Eval Final — Gestión de estudiantes UNCP
 
-Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios. La tabla permite buscar y filtrar por carrera, ordenar las columnas, editar, eliminar, recorrer los resultados en páginas de 10 registros y exportar a CSV todos los resultados filtrados.
+Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios. La tabla permite buscar y filtrar por carrera, ordenar las columnas, editar, eliminar, recorrer los resultados en páginas de 10, 25 o 50 registros y exportar a CSV todos los resultados filtrados.
 
 ## Requisitos
 
