@@ -1,6 +1,6 @@
 # Eval Final — Gestión de estudiantes UNCP
 
-Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios. La tabla permite buscar, editar, eliminar y exportar resultados a CSV.
+Primera versión del proyecto de la práctica final de Desarrollo de Aplicaciones Web. Incluye backend en Java con Spring Boot, Spring Security/JWT, Spring Data JPA y MySQL; y frontend con React, Vite y Axios. La tabla permite buscar, editar, eliminar, recorrer los resultados en páginas de 10 registros y exportar a CSV todos los resultados filtrados.
 
 ## Requisitos
 
@@ -46,4 +46,4 @@ Las contraseñas se guardan con BCrypt. Código, DNI y correo del estudiante son
 
 Cada mejora puede guardarse como un commit independiente. En VS Code usa el panel Source Control o, desde la raíz del proyecto, `git add .` y `git commit -m "feat: descripción del cambio"`. El proyecto se prepara para el repositorio indicado por el autor; los cambios no se publican automáticamente.
 
-> El secreto JWT configurado por defecto es solo para desarrollo local. Reemplázalo con una variable de entorno antes de desplegar el sistema.
+
