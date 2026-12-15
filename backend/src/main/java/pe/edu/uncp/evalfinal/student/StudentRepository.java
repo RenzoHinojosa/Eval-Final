@@ -1,0 +1,3 @@
+package pe.edu.uncp.evalfinal.student;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface StudentRepository extends JpaRepository<Student,Long>{boolean existsByCodeIgnoreCase(String code);boolean existsByDni(String dni);boolean existsByEmailIgnoreCase(String email);boolean existsByCodeIgnoreCaseAndIdNot(String code,Long id);boolean existsByDniAndIdNot(String dni,Long id);boolean existsByEmailIgnoreCaseAndIdNot(String email,Long id);}

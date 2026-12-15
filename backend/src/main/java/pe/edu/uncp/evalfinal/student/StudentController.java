@@ -1,0 +1,10 @@
+package pe.edu.uncp.evalfinal.student;
+import jakarta.validation.Valid; import org.springframework.data.domain.Sort; import org.springframework.http.HttpStatus; import org.springframework.web.bind.annotation.*; import org.springframework.web.server.ResponseStatusException; import java.util.List;
+@RestController @RequestMapping("/students") public class StudentController {
+private final StudentRepository repository; public StudentController(StudentRepository repository){this.repository=repository;}
+@GetMapping public List<Student> list(){return repository.findAll(Sort.by(Sort.Direction.DESC,"id"));}
+@PostMapping @ResponseStatus(HttpStatus.CREATED) public Student create(@Valid @RequestBody Student input){unique(input,null);return repository.save(input);}
+@PutMapping("/{id}") public Student update(@PathVariable Long id,@Valid @RequestBody Student input){Student s=repository.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudiante no encontrado"));unique(input,id);s.setCode(input.getCode());s.setDni(input.getDni());s.setNames(input.getNames());s.setSurnames(input.getSurnames());s.setEmail(input.getEmail());s.setCareer(input.getCareer());return repository.save(s);}
+@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){if(!repository.existsById(id))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Estudiante no encontrado");repository.deleteById(id);}
+private void unique(Student s,Long id){boolean d=id==null?repository.existsByCodeIgnoreCase(s.getCode())||repository.existsByDni(s.getDni())||repository.existsByEmailIgnoreCase(s.getEmail()):repository.existsByCodeIgnoreCaseAndIdNot(s.getCode(),id)||repository.existsByDniAndIdNot(s.getDni(),id)||repository.existsByEmailIgnoreCaseAndIdNot(s.getEmail(),id);if(d)throw new ResponseStatusException(HttpStatus.CONFLICT,"El código, DNI o correo ya está registrado");}
+}
