@@ -35,7 +35,7 @@ El formulario Nuevo estudiante inicia con los datos solicitados para Renzo Sebas
 | PUT | /students/{id} | JWT |
 | DELETE | /students/{id} | JWT |
 
-Las contraseñas se guardan con BCrypt. Código, DNI y correo del estudiante son únicos. Los cambios del esquema se aplican con Hibernate al iniciar.
+El API devuelve errores uniformes y detalla validaciones por campo. Las contraseñas se guardan con BCrypt. Código, DNI y correo del estudiante son únicos. Los cambios del esquema se aplican con Hibernate al iniciar.
 
 ## Estructura
 

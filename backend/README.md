@@ -36,3 +36,7 @@ Hibernate mantiene las tablas de las entidades con `ddl-auto: update` al iniciar
 ## Consultar estudiante por ID
 
 El endpoint protegido `GET /students/{id}` devuelve el estudiante solicitado. Si el identificador no existe, responde con HTTP 404. Envía el JWT en `Authorization: Bearer <token>`.
+
+## Errores del API
+
+Las validaciones, errores HTTP y conflictos de datos responden con JSON uniforme: fecha, estado HTTP, categoría, mensaje y, cuando corresponde, errores por campo. El frontend presenta los mensajes de validación al usuario.
